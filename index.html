@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NeuralLab | ML Playground</title>
+    <link rel="icon" href="assets/icon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside>
+        <a class="brand" href="#"><img src="assets/icon.png" alt="" width="40" height="40"> NeuralLab</a>
+        <nav id="models" aria-label="Models"></nav>
+        <div class="aside-bottom"><button id="theme">Light mode</button><p>Training runs locally in your browser.</p></div>
+    </aside>
+    <main>
+        <header>
+            <div><p id="category" class="eyebrow"></p><h1 id="title"></h1><p id="description"></p></div>
+            <button id="export" disabled>Export predictions ↓</button>
+        </header>
+        <div class="layout">
+            <section class="panel config">
+                <h2>Experiment settings</h2>
+                <label>Dataset <select id="datasetMode"><option value="synthetic">Synthetic data</option><option value="custom">Imported CSV</option></select></label>
+                <div id="generator">
+                    <label>Observations <input id="size" type="number" min="30" max="1000" value="160"></label>
+                    <label>Noise <input id="noise" type="range" min="0" max="3" step=".1" value="0.6"><span id="noiseValue">0.6</span></label>
+                    <button id="generate">Regenerate dataset</button>
+                </div>
+                <button id="upload">Import CSV ↑</button><input id="file" type="file" accept=".csv,text/csv" hidden>
+                <p id="datasetInfo" class="muted"></p>
+                <div class="fields">
+                    <label>Feature X <select id="x"></select></label>
+                    <label id="yLabel">Feature Y <select id="y"></select></label>
+                    <label id="targetLabel">Target <select id="target"></select></label>
+                    <label>Training split (%) <input id="split" type="number" min="50" max="90" value="80"></label>
+                    <label>Random seed <input id="seed" type="number" min="0" max="4294967295" value="42"></label>
+                    <label id="rateLabel">Learning rate <input id="rate" type="number" min=".001" max=".2" step=".001" value=".05"></label>
+                    <label id="epochsLabel">Epochs <input id="epochs" type="number" min="1" max="1000" value="250"></label>
+                    <label id="degreeLabel" hidden>Polynomial degree <select id="degree"><option>2</option><option>3</option><option>4</option></select></label>
+                    <label id="kLabel" hidden><span id="kText">Neighbors</span> <input id="k" type="number" min="1" max="20" value="5"></label>
+                </div>
+                <div class="train-actions"><button id="train" class="primary">▶ Train model</button><button id="stop" disabled>Stop</button></div>
+                <progress id="progress" max="100" value="0"></progress>
+                <p id="status" role="status"></p>
+            </section>
+            <div class="results">
+                <section class="panel">
+                    <div class="heading"><h2>Model visualization</h2><span id="plotLabel" class="muted"></span></div>
+                    <div class="chart"><canvas id="plot" role="img" aria-label="Model visualization"></canvas></div>
+                    <div id="legend" class="legend"></div>
+                </section>
+                <section class="metrics" id="metrics"></section>
+                <section class="panel">
+                    <div class="heading"><h2>Training history</h2><span id="lossLabel" class="muted"></span></div>
+                    <div class="chart loss"><canvas id="loss" role="img" aria-label="Training loss by epoch"></canvas></div>
+                </section>
+            </div>
+        </div>
+        <section class="panel predictions">
+            <div class="heading"><h2>Held-out predictions</h2><span id="partition" class="muted"></span></div>
+            <div class="tablewrap"><table id="predictionTable"></table></div>
+            <p id="predictionNote" class="muted"></p>
+        </section>
+    </main>
+    <script src="models.js"></script>
+    <script src="metrics.js"></script>
+    <script src="assets/datasets.js"></script>
+    <script src="charts.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
